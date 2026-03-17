@@ -40,11 +40,6 @@
 			path = PhotosRecoveryTests;
 			sourceTree = "<group>";
 		};
-		92AEE6382F6981A200A29849 /* PhotosRecoveryUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = PhotosRecoveryUITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,7 +72,6 @@
 			children = (
 				92AEE6202F6981A100A29849 /* PhotosRecovery */,
 				92AEE62E2F6981A200A29849 /* PhotosRecoveryTests */,
-				92AEE6382F6981A200A29849 /* PhotosRecoveryUITests */,
 				92AEE61F2F6981A100A29849 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -153,9 +147,6 @@
 			dependencies = (
 				92AEE6372F6981A200A29849 /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				92AEE6382F6981A200A29849 /* PhotosRecoveryUITests */,
-			);
 			name = PhotosRecoveryUITests;
 			packageProductDependencies = (
 			);
@@ -192,6 +183,9 @@
 			knownRegions = (
 				en,
 				Base,
+				fr,
+				it,
+				es,
 			);
 			mainGroup = 92AEE6152F6981A100A29849;
 			minimizedProjectReferenceProxies = 1;
@@ -400,8 +394,18 @@
 				DEVELOPMENT_TEAM = MWL92ANM52;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -432,8 +436,18 @@
 				DEVELOPMENT_TEAM = MWL92ANM52;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
