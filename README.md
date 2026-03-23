@@ -10,7 +10,7 @@ Photos Recovery is a modern macOS application built with SwiftUI that helps you 
 ### 1. Installation
 1. **Download the App**: Download the latest `.dmg` from the project's [Releases](https://github.com/yourusername/PhotosRecovery/releases) page.
 2. **Install**: Open the `.dmg`, then drag and drop `PhotosRecovery.app` into your `/Applications` folder.
-3. **Open**: Launch the app. If you see a security warning, right-click the app and select **Open**.
+3. **Open**: Launch the app. If you see a security warning, go to settings -> Privacy & Security (Bottom) -> **Open anyway**.
 
 ### 2. How to use the App
 1. **Select Source Library**: Click on "Select Library" and navigate to your `Pictures` folder (or wherever your `.photoslibrary` file is located). Select it.
