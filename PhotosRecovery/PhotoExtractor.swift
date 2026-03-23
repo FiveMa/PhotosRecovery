@@ -21,10 +21,8 @@ enum RetrievalError: Error, LocalizedError {
     }
 }
 
-// MARK: - Core Logic
 actor PhotoExtractor {
     func extractPhotos(from sourcePkg: URL, to destinationFolder: URL, progress: @escaping (Int, Int, String) -> Void) async throws {
-        // ... (access logic remains same)
         let sourceAccess = sourcePkg.startAccessingSecurityScopedResource()
         let destAccess = destinationFolder.startAccessingSecurityScopedResource()
         
@@ -37,7 +35,6 @@ actor PhotoExtractor {
         let possibleDirs = ["originals", "Masters", "Resources/derivatives/originals"]
         var targetDir: URL? = nil
         
-        // 1. Try common locations first
         for dir in possibleDirs {
             let path = sourcePkg.appendingPathComponent(dir)
             var isDir: ObjCBool = false
@@ -47,7 +44,6 @@ actor PhotoExtractor {
             }
         }
         
-        // 2. Fallback
         if targetDir == nil {
             await MainActor.run { progress(0, 1, NSLocalizedString("searching_deep", comment: "")) }
             if let enumerator = fileManager.enumerator(at: sourcePkg, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles]) {
@@ -85,7 +81,6 @@ actor PhotoExtractor {
             throw RetrievalError.noFilesFound
         }
         
-        // Check disk space
         let availableSpace = getAvailableDiskSpace(for: destinationFolder)
         if availableSpace < totalSize {
             throw RetrievalError.insufficientSpace

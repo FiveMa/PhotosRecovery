@@ -30,10 +30,10 @@ struct SelectionCard: View {
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
-                    .font(.system(.headline, design: .rounded, weight: .bold))
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
                 
                 Text(url?.lastPathComponent ?? NSLocalizedString("none_selected", comment: ""))
-                    .font(.system(.body, design: .rounded))
+                    .font(.system(size: 15, weight: .regular, design: .rounded))
                     .foregroundColor(url != nil ? .primary : .secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
@@ -47,7 +47,15 @@ struct SelectionCard: View {
         }
         .padding(.all, 16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial)
+        .background(
+            ZStack {
+                if #available(macOS 12.0, *) {
+                    Color.clear.background(.regularMaterial)
+                } else {
+                    Color(NSColor.windowBackgroundColor).opacity(0.8)
+                }
+            }
+        )
         .cornerRadius(20)
         .overlay(
             RoundedRectangle(cornerRadius: 20)

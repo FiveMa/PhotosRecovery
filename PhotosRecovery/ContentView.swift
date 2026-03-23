@@ -85,7 +85,7 @@ struct ContentView: View {
                 Text(error)
             }
             .foregroundColor(.white)
-            .font(.system(.callout, design: .rounded, weight: .medium))
+            .font(.system(size: 16, weight: .medium, design: .rounded))
             .padding()
             .frame(maxWidth: .infinity)
             .background(Color.red.opacity(0.9))
@@ -94,9 +94,7 @@ struct ContentView: View {
             .transition(.move(edge: .top).combined(with: .opacity))
         }
     }
-    
-    // progressSection property can be removed or left unused, but I'll remove it for cleanliness
-    
+
     private var actionButton: some View {
         Button(action: {
             withAnimation(.spring()) {
@@ -105,7 +103,6 @@ struct ContentView: View {
         }) {
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
-                    // Base Background
                     if viewModel.sourceURL != nil && viewModel.destinationURL != nil && !viewModel.isExtracting {
                         Color.gray.opacity(0.1)
                     } else if viewModel.isExtracting {
@@ -114,17 +111,14 @@ struct ContentView: View {
                         Color.gray.opacity(0.1)
                     }
                     
-                    // Progress Fill
                     if viewModel.isExtracting || (viewModel.showProgress && viewModel.progress == 1.0) {
                         Rectangle()
                             .fill(LinearGradient(colors: [.accentColor, .accentColor.opacity(0.8)], startPoint: .leading, endPoint: .trailing))
                             .frame(width: geometry.size.width * CGFloat(viewModel.progress))
                     } else if viewModel.sourceURL != nil && viewModel.destinationURL != nil {
-                        // Static fill for "Ready" state
                         Color.accentColor
                     }
                     
-                    // Content
                     HStack {
                         if viewModel.isExtracting {
                             ProgressView()
@@ -132,11 +126,11 @@ struct ContentView: View {
                                 .padding(.trailing, 12)
                             
                             Text(viewModel.progressPercentage)
-                                .font(.system(.subheadline, design: .monospaced, weight: .bold))
+                                .font(.system(size: 15, weight: .bold, design: .monospaced))
                         }
                         
                         Text(viewModel.isExtracting ? NSLocalizedString("extracting", comment: "") : (viewModel.showProgress && viewModel.progress == 1.0 ? viewModel.statusMessage : NSLocalizedString("start_extraction", comment: "")))
-                            .font(.system(.headline, design: .rounded, weight: .bold))
+                            .font(.system(size: 17, weight: .bold, design: .rounded))
                             .shadow(radius: 1)
                     }
                     .frame(width: geometry.size.width, height: geometry.size.height)
